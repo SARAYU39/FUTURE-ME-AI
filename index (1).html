@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Me AI — a letter from who you're becoming</title>
+  <meta name="description" content="Talk to your future self. An AI that answers as the person you're growing into — for reflection, motivation, and perspective." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="horizon" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Future&nbsp;Me</span>
+      </div>
+      <button id="settingsToggle" class="settings-btn" aria-expanded="false" aria-controls="setup">
+        Settings
+      </button>
+    </div>
+    <p class="tagline">A letter back from who you're becoming.</p>
+  </header>
+
+  <!-- Setup / settings panel -->
+  <section id="setup" class="setup" hidden>
+    <div class="setup-row">
+      <label for="apiKey">OpenAI API key</label>
+      <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+      <p class="hint">Stored only in this browser. Get one at platform.openai.com/api-keys.</p>
+    </div>
+
+    <div class="setup-row">
+      <label for="yourName">Your name <span class="opt">(optional)</span></label>
+      <input id="yourName" type="text" placeholder="What should your future self call you?" autocomplete="off" />
+    </div>
+
+    <div class="setup-row">
+      <label for="yearsAhead">Talking to yourself <strong><span id="yearsLabel">10</span> years</strong> ahead</label>
+      <input id="yearsAhead" type="range" min="1" max="40" value="10" />
+      <div class="scale"><span>next year</span><span>a lifetime</span></div>
+    </div>
+
+    <button id="resetChat" class="ghost-btn">Start a new conversation</button>
+  </section>
+
+  <!-- Conversation -->
+  <main id="thread" class="thread" aria-live="polite">
+    <div class="opening">
+      <p class="opening-eyebrow">From <span id="eyebrowYears">ten</span> years from now</p>
+      <p class="opening-line">Ask me anything. I remember being exactly where you are.</p>
+    </div>
+  </main>
+
+  <!-- Composer -->
+  <footer class="composer">
+    <div class="composer-inner">
+      <textarea id="input" rows="1" placeholder="Write to your future self…" aria-label="Your message"></textarea>
+      <button id="send" class="send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# Environment / secrets (don't commit API keys)
+.env
+.env.local
+
+# Dependencies (if you add a build step later)
+node_modules/
